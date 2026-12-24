@@ -3,7 +3,13 @@
   overflow: hidden;
   background-color: #141616;
   background-image:
-    linear-gradient(90deg, #141616 0%, rgba(20, 22, 22, 0.8) 24%, rgba(20, 22, 22, 0.35) 58%, #141616 100%),
+    linear-gradient(
+      90deg,
+      #141616 0%,
+      rgba(20, 22, 22, 0.8) 24%,
+      rgba(20, 22, 22, 0.35) 58%,
+      #141616 100%
+    ),
     linear-gradient(0deg, #141616 0%, rgba(20, 22, 22, 0.12) 48%, #141616 100%),
     image-set(
       url('/images/bg-shop-background.png') 1x,
