@@ -37,13 +37,21 @@
 }
 .arrows button {
   padding: 4px;
-  color: #777;
+  color: #a0a3a3;
   font-size: 30px;
   line-height: 1;
 }
 .arrows button:hover,
 .arrows button:focus-visible {
   color: var(--green);
+}
+.slideCount {
+  align-self: center;
+  color: #a0a3a3;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 .label {
   display: block;

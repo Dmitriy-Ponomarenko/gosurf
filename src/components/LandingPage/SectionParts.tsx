@@ -11,10 +11,14 @@ export function SectionHeading({ title }: { title: string }) {
 
 export function SliderArrows({
   label,
+  current,
+  total,
   onPrevious,
   onNext,
 }: {
   label: string;
+  current: number;
+  total: number;
   onPrevious: () => void;
   onNext: () => void;
 }) {
@@ -27,6 +31,9 @@ export function SliderArrows({
       >
         ←
       </button>
+      <span className={styles.slideCount} aria-live="polite">
+        {String(current).padStart(2, '0')} / {String(total).padStart(2, '0')}
+      </span>
       <button type="button" aria-label={`Next ${label}`} onClick={onNext}>
         →
       </button>

@@ -101,8 +101,8 @@ const componentItems: ComponentItem[] = [
       <Curtain
         title="Malibu Beach"
         location="California | USA"
-        backgroundImage="/images/malibu-beach.jpg"
-        backgroundImage2x="/images/malibu-beach@2x.jpg"
+        backgroundImage="/images/America/am-malibu-beach.jpg"
+        backgroundImage2x="/images/America/am-malibu-beach@2x.jpg"
       />
     ),
   },

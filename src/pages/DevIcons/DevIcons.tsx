@@ -5,16 +5,14 @@ import Button from '@/components/Button/Button';
 import styles from './DevIcons.module.css';
 
 const imageFiles = [
-  'airlie-beach.jpg',
-  'cloud-nine.jpg',
-  'east-shore.jpg',
-  'malibu-beach.jpg',
-  'north-shore.jpg',
-  'south-shore.jpg',
-  'vieux-boucau.jpg',
-  'west-shore.jpg',
-  'plane.png',
-  'virgin-australia.png',
+  'Australia/au-airlie-beach.jpg',
+  'America/am-malibu-beach.jpg',
+  'Philippines/ph-claud-nine.jpg',
+  'Hawai/hi-north-shore.jpg',
+  'Indonesia/id-east-shore.jpg',
+  'France/fr-vieux-boucau.jpg',
+  'Australia/au-plane-virgin.png',
+  'Products/prod-surfboard.png',
 ];
 
 const spriteIcons = ['sleep', 'surf', 'travel', 'shop'];

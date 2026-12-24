@@ -58,8 +58,8 @@ const resorts: Resort[] = [
       'Classic big-wave surf destination with towering curls, iconic reef breaks, and a strong island vibe.',
     date: '20 | 06 | 2018',
     region: 'North Shore',
-    backgroundImage: '/images/north-shore.jpg',
-    backgroundImage2x: '/images/north-shore@2x.jpg',
+    backgroundImage: '/images/Hawai/hi-north-shore.jpg',
+    backgroundImage2x: '/images/Hawai/hi-north-shore@2x.jpg',
     mapDestination: {
       label: 'North Shore - Oahu, HI',
       x: 560 / 10.01,
@@ -75,8 +75,8 @@ const resorts: Resort[] = [
       'Warm water, long rides, and easy takeoffs make this resort perfect for all-level surfers and travelers.',
     date: '14 | 08 | 2019',
     region: 'South Shore',
-    backgroundImage: '/images/south-shore.jpg',
-    backgroundImage2x: '/images/south-shore@2x.jpg',
+    backgroundImage: '/images/Hawai/hi-south-shore.jpg',
+    backgroundImage2x: '/images/Hawai/hi-south-shore@2x.jpg',
     mapDestination: { label: 'South Shore - Maui, HI', x: 34, y: 50 },
   },
   {
@@ -88,8 +88,8 @@ const resorts: Resort[] = [
       'A tropical getaway with mellow reefs, palm-fringed beaches, and sunset sessions over warm sand.',
     date: '02 | 11 | 2020',
     region: 'East Shore',
-    backgroundImage: '/images/east-shore.jpg',
-    backgroundImage2x: '/images/east-shore@2x.jpg',
+    backgroundImage: '/images/Indonesia/id-east-shore.jpg',
+    backgroundImage2x: '/images/Indonesia/id-east-shore@2x.jpg',
     mapDestination: {
       label: 'East Shore - Bali, ID',
       x: 645 / 10.01,
@@ -105,8 +105,8 @@ const resorts: Resort[] = [
       'Foggy mornings, dramatic cliffs, and powerful sets give this resort a dramatic coast-to-coast feel.',
     date: '11 | 09 | 2021',
     region: 'West Shore',
-    backgroundImage: '/images/west-shore.jpg',
-    backgroundImage2x: '/images/west-shore@2x.jpg',
+    backgroundImage: '/images/America/am-west-shore.jpg',
+    backgroundImage2x: '/images/America/am-west-shore@2x.jpg',
     mapDestination: {
       label: 'West Shore - Malibu, CA',
       x: 455 / 10.01,

@@ -1,6 +1,7 @@
 .section {
   position: relative;
   overflow: hidden;
+  background: #141616;
 }
 .visual {
   position: absolute;
@@ -10,14 +11,30 @@
   height: 370px;
   background-size: cover;
   background-position: center;
-  background-image:
-    linear-gradient(90deg, transparent 30%, #141616 100%),
-    linear-gradient(0deg, #141616 0%, transparent 65%), var(--image);
-  background-image:
-    linear-gradient(90deg, transparent 30%, #141616 100%),
-    linear-gradient(0deg, #141616 0%, transparent 65%),
-    image-set(var(--image) 1x, var(--image-2x) 2x);
+  background-image: image-set(var(--image) 1x, var(--image-2x) 2x);
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: -1px;
   animation: slide-in 0.5s ease both;
+}
+.visual::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(20, 22, 22, 0.46) 58%,
+      #141616 100%
+    ),
+    linear-gradient(
+      0deg,
+      #141616 0%,
+      rgba(20, 22, 22, 0.12) 36%,
+      transparent 78%
+    ),
+    linear-gradient(180deg, #141616 0%, transparent 28%);
+  pointer-events: none;
 }
 @keyframes slide-in {
   from {
@@ -49,25 +66,171 @@
 .detail {
   min-height: 100px;
 }
+.detailWithLogo {
+  min-height: 200px;
+}
+.detailRight {
+  width: fit-content;
+  margin-left: auto;
+  text-align: right;
+}
+.detailRight .airlineLogo {
+  margin-left: auto;
+  object-position: right center;
+}
+.intro,
+.detail,
+.facts,
+.bookingAction,
+.note {
+  position: relative;
+  z-index: 1;
+}
 .stars {
   color: var(--green);
   font-size: 24px;
   letter-spacing: 0.15em;
   white-space: nowrap;
 }
-.plane {
+.decoration {
   position: absolute;
-  top: 205px;
-  right: 0;
-  width: 45%;
+  z-index: 0;
   pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.22));
 }
-.hammock,
-.cocktail,
+.airlineLogo {
+  display: block;
+  width: min(200px, 35vw);
+  height: 72px;
+  margin: 15px 0;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: normal;
+}
+.airlineLogoSymbol {
+  width: min(122px, 32vw);
+  height: 110px;
+  mix-blend-mode: normal;
+}
+.britishLogo {
+  width: min(230px, 40vw);
+  object-fit: cover;
+  object-position: center 50%;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8))
+    drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
+}
+.etihadLogo {
+  width: min(220px, 38vw);
+  object-fit: cover;
+  object-position: center 82%;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.4))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+.emiratesLogo {
+  width: 124px;
+  height: 130px;
+}
+.virginLogo {
+  width: 110px;
+  height: 110px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+.planeRight {
+  top: 260px;
+  right: -18%;
+  width: min(62%, 700px);
+  transform: rotate(-4deg);
+}
+.planeLeft {
+  top: 260px;
+  left: -18%;
+  width: min(62%, 700px);
+  transform: rotate(4deg);
+}
+.cocktail {
+  top: 420px;
+  left: 50%;
+  width: min(20%, 210px);
+  transform: translateX(-50%) rotate(5deg);
+}
+.hammock {
+  right: -9%;
+  bottom: 95px;
+  width: min(43%, 470px);
+  transform: rotate(-4deg);
+}
 .flower {
-  display: none;
+  right: -6%;
+  bottom: 80px;
+  width: min(19%, 190px);
+  transform: rotate(14deg);
+}
+.smallFlower {
+  right: 25%;
+  bottom: 245px;
+  width: min(7%, 70px);
+  transform: rotate(-16deg);
+}
+.floatingResort {
+  top: 120px;
+  left: 2%;
+  width: min(23%, 250px);
+  transform: rotate(-7deg);
+}
+.travelPoster {
+  top: 390px;
+  right: 7%;
+  width: min(14%, 130px);
+  transform: rotate(7deg);
+}
+.destinationFeature {
+  top: 180px;
+  left: 4%;
+  width: min(12%, 125px);
+  height: 180px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(-5deg);
+}
+.afterFactsDecorations {
+  position: relative;
+  min-height: 270px;
+  padding: 20px 0;
+}
+.afterFactsDecoration {
+  max-width: none;
+  max-height: none;
+}
+.decoration.afterFactsDecoration {
   position: absolute;
-  pointer-events: none;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: auto;
+}
+.afterFactsDecoration.cocktail {
+  right: calc(50% - 50vw - 48px);
+  width: min(300px, 25vw);
+  transform: translateY(-50%) rotate(9deg);
+}
+.afterFactsDecoration.destinationFeature {
+  left: calc(50% - 50vw - 16px);
+  width: 170px;
+  height: 230px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) rotate(-8deg);
+}
+.afterFactsDecoration.floatingResort {
+  right: calc(50% - 50vw - 56px);
+  width: min(340px, 31vw);
+  height: 220px;
+  transform: translateY(-50%) rotate(5deg);
+}
+.afterFactsDecoration.travelPoster {
+  left: calc(50% - 50vw - 16px);
+  width: min(185px, 17vw);
+  height: 230px;
+  transform: translateY(-50%) rotate(-7deg);
 }
 .facts {
   display: grid;
@@ -166,7 +329,7 @@
   }
   .visual {
     top: 170px;
-    width: 75%;
+    width: 78%;
     height: 560px;
   }
   .container {
@@ -178,22 +341,53 @@
   .detail {
     min-height: 150px;
   }
-  .plane {
-    top: 300px;
-    right: -12%;
-    width: min(55%, 620px);
+  .detailWithLogo {
+    min-height: 200px;
   }
-  .hammock {
-    display: block;
-    top: 335px;
-    right: -10%;
-    width: min(42%, 500px);
+  .planeRight {
+    top: 295px;
+    right: -20%;
+    width: min(64%, 720px);
+  }
+  .planeLeft {
+    top: 295px;
+    left: -20%;
+    width: min(64%, 720px);
   }
   .cocktail {
-    display: block;
-    right: -12%;
-    bottom: 30px;
-    width: min(22%, 220px);
+    top: 440px;
+    width: min(19%, 220px);
+  }
+  .hammock {
+    bottom: 155px;
+    right: -11%;
+    width: min(45%, 500px);
+  }
+  .flower {
+    bottom: 105px;
+    right: -8%;
+    width: min(20%, 200px);
+  }
+  .smallFlower {
+    bottom: 310px;
+    right: 23%;
+    width: min(7%, 75px);
+  }
+  .floatingResort {
+    top: 110px;
+    left: 0;
+    width: min(24%, 250px);
+  }
+  .travelPoster {
+    top: 430px;
+    right: 5%;
+    width: min(14%, 130px);
+  }
+  .destinationFeature {
+    top: 225px;
+    left: 4%;
+    width: min(12%, 125px);
+    height: 180px;
   }
   .facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -228,6 +422,85 @@
   }
   .note {
     margin-top: 55px;
+  }
+}
+@media (max-width: 767px) {
+  .facts {
+    grid-auto-rows: 120px;
+  }
+  .decoration {
+    opacity: 0.9;
+  }
+  .planeRight {
+    top: 225px;
+    right: -27%;
+    width: 75%;
+  }
+  .planeLeft {
+    top: 225px;
+    left: -27%;
+    width: 75%;
+  }
+  .cocktail {
+    top: 385px;
+    width: min(32%, 120px);
+  }
+  .hammock {
+    bottom: 115px;
+    right: -18%;
+    width: 55%;
+  }
+  .flower {
+    bottom: 100px;
+    right: -9%;
+    width: 23%;
+  }
+  .smallFlower {
+    bottom: 265px;
+    right: 30%;
+    width: 9%;
+  }
+  .floatingResort {
+    top: 100px;
+    left: 2%;
+    width: 28%;
+  }
+  .travelPoster {
+    top: 390px;
+    right: 8%;
+    width: 17%;
+  }
+  .destinationFeature {
+    top: 180px;
+    left: 4%;
+    width: 20%;
+    height: 140px;
+  }
+  .afterFactsDecorations {
+    min-height: 210px;
+    padding: 12px 0;
+  }
+  .afterFactsDecoration {
+    max-height: none;
+  }
+  .afterFactsDecoration.cocktail {
+    right: calc(50% - 50vw - 24px);
+    width: min(190px, 52vw);
+  }
+  .afterFactsDecoration.destinationFeature {
+    left: calc(50% - 50vw - 4px);
+    width: 125px;
+    height: 180px;
+  }
+  .afterFactsDecoration.floatingResort {
+    right: calc(50% - 50vw - 30px);
+    width: min(220px, 62vw);
+    height: 160px;
+  }
+  .afterFactsDecoration.travelPoster {
+    left: calc(50% - 50vw - 4px);
+    width: min(150px, 40vw);
+    height: 190px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

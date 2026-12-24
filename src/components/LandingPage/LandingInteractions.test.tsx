@@ -129,9 +129,34 @@ describe('landing interactions', () => {
         <ResortsSection />
       </>
     );
+    const virginLogo = screen.getByRole('img', { name: 'Virgin Australia' });
+    expect(virginLogo.querySelector('use')).toHaveAttribute(
+      'href',
+      '/icons.svg#virgin-logo'
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Next travel' }));
     expect(
       screen.getByRole('heading', { name: 'Malibu Beach | USA' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'British Airways' })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next travel' }));
+    expect(
+      screen.getByRole('img', { name: 'Etihad Airways' })
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next travel' }));
+    expect(
+      screen.getByRole('heading', { name: 'Maui | Hawaii' })
+    ).toBeInTheDocument();
+    const emiratesLogo = screen.getByRole('img', { name: 'Emirates' });
+    expect(emiratesLogo.querySelector('use')).toHaveAttribute(
+      'href',
+      '/icons.svg#emirates-logo'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Next travel' }));
+    expect(
+      screen.getByRole('heading', { name: 'Airlie Beach | Australia' })
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Previous sleep' }));
     expect(
@@ -159,17 +184,17 @@ describe('landing interactions', () => {
       container.querySelector<HTMLElement>('[style*="--image:"]');
 
     expect(getVisual()?.style.getPropertyValue('--image')).toContain(
-      'virgin-australia.png'
+      'Australia/au-virgin-australia.jpg'
     );
     expect(getVisual()?.style.getPropertyValue('--image-2x')).toContain(
-      'virgin-australia@2x.png'
+      'Australia/au-virgin-australia@2x.jpg'
     );
     fireEvent.click(screen.getByRole('button', { name: 'Next travel' }));
     expect(getVisual()?.style.getPropertyValue('--image')).toContain(
-      'malibu-beach.jpg'
+      'America/am-malibu-beach.jpg'
     );
     expect(getVisual()?.style.getPropertyValue('--image-2x')).toContain(
-      'malibu-beach@2x.jpg'
+      'America/am-malibu-beach@2x.jpg'
     );
   });
 });

@@ -1,6 +1,16 @@
 .buySection {
+  position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 70% 50%, #25393a 0%, transparent 45%);
+  background-color: #141616;
+  background-image:
+    linear-gradient(90deg, #141616 0%, rgba(20, 22, 22, 0.8) 24%, rgba(20, 22, 22, 0.35) 58%, #141616 100%),
+    linear-gradient(0deg, #141616 0%, rgba(20, 22, 22, 0.12) 48%, #141616 100%),
+    image-set(
+      url('/images/bg-shop-background.png') 1x,
+      url('/images/bg-shop-background@2x.png') 2x
+    );
+  background-position: center;
+  background-size: cover;
 }
 .layout {
   max-width: 1200px;
@@ -48,10 +58,13 @@
 .board {
   position: relative;
   flex-shrink: 0;
-  width: 122px;
+  width: 150px;
+  height: 400px;
 }
 .board img {
   width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .hotspot {
   position: absolute;
@@ -91,18 +104,22 @@
 .extras {
   align-self: center;
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 .extras h4 {
+  grid-column: 1 / -1;
   font-size: 22px;
 }
 .extras div {
   display: grid;
   gap: 8px;
+  justify-items: center;
+  text-align: center;
 }
 .extras img {
-  width: 100px;
-  height: 100px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
 }
 .extras span {
@@ -121,11 +138,9 @@
   }
   .extras {
     grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 20px;
-  }
-  .extras h4 {
-    grid-column: 1 / -1;
+    max-width: 420px;
+    justify-self: end;
+    margin-top: -40px;
   }
 }
 @media (min-width: 1024px) {
@@ -152,7 +167,8 @@
     padding: 0;
   }
   .board {
-    width: 170px;
+    width: 190px;
+    height: 500px;
   }
   .description {
     left: 75%;
@@ -173,7 +189,20 @@
   .extras {
     grid-column: auto;
     align-self: end;
-    padding-bottom: 20px;
+    padding-bottom: 35px;
     margin-top: 0;
+  }
+  .extras img {
+    width: 95px;
+    height: 95px;
+  }
+}
+@media (max-width: 767px) {
+  .buySection {
+    background-position: 58% center;
+  }
+  .board {
+    width: 110px;
+    height: 370px;
   }
 }
