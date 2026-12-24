@@ -10,8 +10,17 @@ export type Feature = {
   image2x: string;
   detail: string;
   detailLabel?: string;
+  detailAlignment?: 'left' | 'right';
+  airlineLogo?: string;
+  airlineLogoSymbol?: string;
+  airlineLogoClassName?: string;
   facts: { label: string; value: string }[];
-  showPlane?: boolean;
+  decorations?: {
+    image: string;
+    image2x: string;
+    className: string;
+    placement?: 'afterFacts';
+  }[];
 };
 
 type Props = {
@@ -35,6 +44,30 @@ export default function FeatureSection({
   const [bookingMessage, setBookingMessage] = useState('');
   const slide = slides[index] ?? slides[0];
   const bookingType = stay ? 'Stay' : 'Flight';
+  const hasAirlineLogo =
+    slide.airlineLogo !== undefined || slide.airlineLogoSymbol !== undefined;
+  const hasAfterFactsDecorations = slides.some(
+    item =>
+      item.decorations?.some(
+        decoration => decoration.placement === 'afterFacts'
+      ) ?? false
+  );
+  const renderDecorations = (placement: 'overlay' | 'afterFacts') =>
+    slide.decorations?.map((decoration, decorationIndex) => {
+      const afterFacts = decoration.placement === 'afterFacts';
+      if ((afterFacts ? 'afterFacts' : 'overlay') !== placement) return null;
+
+      return (
+        <img
+          key={`${slide.title}-${decorationIndex}`}
+          className={`${styles.decoration} ${afterFacts ? styles.afterFactsDecoration : ''} ${styles[decoration.className]}`}
+          src={decoration.image}
+          srcSet={`${decoration.image2x} 2x`}
+          alt=""
+          aria-hidden="true"
+        />
+      );
+    });
 
   return (
     <section className={styles.section}>
@@ -55,49 +88,44 @@ export default function FeatureSection({
           <h3>{slide.title}</h3>
           <SliderArrows
             label={heading.toLowerCase()}
+            current={index + 1}
+            total={slides.length}
             onPrevious={() =>
               setIndex((index + slides.length - 1) % slides.length)
             }
             onNext={() => setIndex((index + 1) % slides.length)}
           />
         </div>
-        <div className={styles.detail}>
+        <div
+          className={`${styles.detail} ${hasAirlineLogo ? styles.detailWithLogo : ''} ${slide.detailAlignment === 'right' ? styles.detailRight : ''}`}
+        >
           <SectionLabel>{slide.detailLabel ?? detailLabel}</SectionLabel>
-          <h3>
-            {slide.detail}{' '}
-            {stay && (
-              <span className={styles.stars} aria-label="5 out of 5 stars">
-                ★★★★★
-              </span>
-            )}
-          </h3>
+          {slide.airlineLogoSymbol !== undefined ? (
+            <svg
+              className={`${styles.airlineLogo} ${styles.airlineLogoSymbol} ${slide.airlineLogoClassName !== undefined ? styles[slide.airlineLogoClassName] : ''}`}
+              role="img"
+              aria-label={slide.detail}
+            >
+              <use href={`/icons.svg#${slide.airlineLogoSymbol}`} />
+            </svg>
+          ) : slide.airlineLogo !== undefined ? (
+            <img
+              className={`${styles.airlineLogo} ${slide.airlineLogoClassName !== undefined ? styles[slide.airlineLogoClassName] : ''}`}
+              src={slide.airlineLogo}
+              alt={slide.detail}
+            />
+          ) : (
+            <h3>
+              {slide.detail}{' '}
+              {stay && (
+                <span className={styles.stars} aria-label="5 out of 5 stars">
+                  ★★★★★
+                </span>
+              )}
+            </h3>
+          )}
         </div>
-        {slide.showPlane === true && (
-          <img
-            className={styles.plane}
-            src="/images/plane.png"
-            srcSet="/images/plane@2x.png 2x"
-            alt=""
-          />
-        )}
-        {index === 0 && (
-          <img
-            className={stay ? styles.hammock : styles.cocktail}
-            src={stay ? '/images/hammock.png' : '/images/cocktail.png'}
-            srcSet={
-              stay ? '/images/hammock@2x.png 2x' : '/images/cocktail@2x.png 2x'
-            }
-            alt=""
-          />
-        )}
-        {stay && index === 0 && (
-          <img
-            className={styles.flower}
-            src="/images/frangipani.png"
-            srcSet="/images/frangipani@2x.png 2x"
-            alt=""
-          />
-        )}
+        {renderDecorations('overlay')}
         <div className={styles.facts}>
           {slide.facts.map(fact => (
             <div className={styles.fact} key={fact.label}>
@@ -156,6 +184,11 @@ export default function FeatureSection({
             </>
           )}
         </div>
+        {hasAfterFactsDecorations && (
+          <div className={styles.afterFactsDecorations}>
+            {renderDecorations('afterFacts')}
+          </div>
+        )}
         <div className={styles.bookingAction}>
           <button
             type="button"
